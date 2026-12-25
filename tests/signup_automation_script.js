@@ -4,8 +4,11 @@ const { chromium } = require("playwright");
   const browser = await chromium.launch({
     headless: false,
   });
-  const context = await browser.newContext();
+  const context = await browser.newContext({
+    recordVideo: { dir: "videos/" },
+  });
   const page = await context.newPage();
+  try {
   await page.goto("https://authorized-partner.vercel.app/");
   await page
     .getByRole("link", { name: "Get Started" })
@@ -139,6 +142,8 @@ const { chromium } = require("playwright");
   await page.goto("https://authorized-partner.vercel.app/admin/profile");
 
   // ---------------------
-  await context.close();
-  await browser.close();
+  } finally {
+    await context.close();
+    await browser.close();
+  }
 })();

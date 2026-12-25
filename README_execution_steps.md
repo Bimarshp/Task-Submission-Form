@@ -4,7 +4,7 @@
 
 This project contains a recorded Playwright browser flow for the signup form at <https://authorized-partner.vercel.app/>. The script is `tests/signup_automation_script.js` and opens Chromium in a visible window.
 
-The Automataion is fully completed but current run reaches email verification. It does not complete the full form because the recorded script uses a fixed OTP instead of reading the current code from the signup inbox. The upload step also expects a local file named `revision .png` in the directory from which the script is run.
+The recorded script covers the signup steps, but the current run reaches email verification and does not complete the full form because it uses a fixed OTP instead of reading the current code from the signup inbox. The upload step also expects a local file named `revision .png` in the directory from which the script is run.
 
 ## Prerequisites and environment
 
